@@ -74,16 +74,20 @@ $evidenceResult = $evidenceList->get_result();
         body .page-wrap {
             position: relative;
             width: 100% !important;
+            max-width: none !important;
             margin: 0 !important;
-            padding: 30px 0 60px 0 !important;
+            padding: 30px 20px 60px !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
         .content-wrap {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            top: 30px;
+            position: relative;
+            left: auto;
+            top: auto;
+            transform: none;
             width: 860px;
-            max-width: calc(100% - 40px);
+            max-width: 100%;
         }
         .form-card, .table-card {
             width: 100%;
@@ -171,7 +175,7 @@ $evidenceResult = $evidenceList->get_result();
     </div>
 
     <div class="page-wrap">
-      <div class="content-wrap" style="position:absolute; left:50%; transform:translateX(-50%); width:860px; max-width:calc(100% - 40px);">
+      <div class="content-wrap">
         <div class="form-card">
             <?php if (isset($_GET['status']) && $_GET['status'] == 'success'): ?>
                 <p style="color:green;">Evidence uploaded successfully!</p>
